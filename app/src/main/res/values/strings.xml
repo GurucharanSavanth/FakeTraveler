@@ -1,450 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FakeTraveler</string>
 
-    <!-- Layout defaults (language-neutral; translatable=false) -->
-    <string name="ActivityMain_GearIcon" translatable="false">&#9881;</string>
-    <string name="Default_MockCount" translatable="false">1</string>
-    <string name="Default_MockFrequency" translatable="false">10</string>
-    <string name="Default_DMockValue" translatable="false">0</string>
-    <string name="Default_MapProvider" translatable="false">OpenStreetMap</string>
+    <!-- Notification -->
+    <string name="notification_channel">Mocking status</string>
+    <string name="notification_title">Mocking location</string>
+    <string name="notification_starting">Starting…</string>
+    <string name="notification_paused">Paused at %1$s</string>
 
-    <!--  Strings from activity_main.xml layout  -->
-    <!-- Latitude abbreviation  -->
-    <string name="ActivityMain_Lat">Lat</string>
-    <!-- Longitude abbreviation  -->
-    <string name="ActivityMain_Long">Long</string>
-    <string name="ActivityMain_Apply">Apply mock location</string>
-    <!-- Apply button then becomes Stop button through java code-->
-    <string name="ActivityMain_Stop">Stop mocking</string>
+    <!-- Shared -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="undo">Undo</string>
+    <string name="deleted">Deleted “%1$s”</string>
+    <string name="range_hint">%1$s to %2$s</string>
 
-    <!--  Strings from MainActivity.java  -->
-    <string name="MainActivity_NoLatLong">No latitude/longitude values. Long press in the map where you want to be located.</string>
-    <string name="MainActivity_MockApplied">Mocked location applied.</string>
-    <string name="MainActivity_MockStopped">Mocking stopped.</string>
-    <string name="MainActivity_LocationPermissionNeeded">Location permission is required to start the mock service on Android 14+.</string>
-    <!--  Strings from the settings sheet (ActivityMore_* keys preserved for compat) -->
-    <string name="ActivityMore_HowToTittle">How to use it?</string>
-    <string name="ActivityMore_HowManyTimes">How many times you want to mock the location? (0&#160;=&#160;infinite)</string>
-    <string name="ActivityMore_TimeInterval">How many seconds between every mock?</string>
-    <string name="ActivityMore_Speed">Mock movement as speed</string>
-    <string name="ActivityMore_Copyright">Copyright 2018\-2025 Matías Castillo Felmer and contributors</string>
-    <string name="ActivityMore_SourceCode">Source code available in https://github.com/mcastillof/FakeTraveler</string>
-    <string name="ActivityMore_Bugs">Report bugs to https://github.com/mcastillof/FakeTraveler/issues</string>
-    <string name="ActivityMore_IconLicense">The launcher icon was created by @ArtistDev44 - thank you very much for your work!</string>
-    <string name="ActivityMore_HowToInstructions">Long press where you want to be located in the map and press Apply button. The location will be mocked one or more times accordingly to configuration below. While the mock is running, you can change the location just by long pressing where you want to be. To stop mocking the location, press the Stop button. Note: you must enable Fake Traveler as mock location app in Developers options.</string>
-<string name="ActivityMore_MapProvider">Map Provider (e.g., \'OpenStreetMap\')</string>
-    <string name="ActivityMore_MapProviderInfo">Requires restart - a list of possible values can be found here: https://leaflet-extras.github.io/leaflet-providers/preview/</string>
-    <string name="ActivityMore_LeafletLicense"><![CDATA[Both <a href="https://github.com/Leaflet/Leaflet/blob/main/LICENSE">Leaflet</a> and <a href="https://github.com/leaflet-extras/leaflet-providers/blob/master/license.md">Leaflet-providers</a> are licensed under the BSD 2-Clause License.]]></string>
+    <!-- Map screen -->
+    <string name="bookmarks">Bookmarks</string>
+    <string name="routes">Routes</string>
+    <string name="settings">Settings</string>
+    <string name="live">● %1$s</string>
+    <string name="live_starting">● LIVE</string>
+    <string name="live_paused">❚❚ %1$s</string>
+    <string name="live_description">Mocking %1$s. Show on map</string>
+    <string name="locate">Center the map on the pin</string>
+    <string name="map_description">Map. Long-press to drop the pin, or type coordinates below.</string>
+    <string name="map_unsupported">This phone cannot draw the map (it needs OpenGL ES 3). Coordinates, bookmarks and GPX routes still work.</string>
+    <string name="map_offline">Map offline. Tap to retry</string>
 
-    <!-- ===== v2.4.0 additions ===== -->
-
-    <!-- Notification (FIX-006) -->
-    <string name="Notification_Title">FakeTraveler</string>
-    <string name="Notification_ChannelName">Mock location service</string>
-    <string name="Notification_ChannelDesc">Persistent notification shown while FakeTraveler is mocking your location.</string>
-    <string name="Notification_BodyIdle">Preparing mock location…</string>
-    <string name="Notification_BodyMocking">Mocking: %1$s, %2$s</string>
-    <string name="Notification_Stop">Stop</string>
-    <string name="Notification_ErrorTitle">FakeTraveler — Error</string>
-    <string name="Notification_ErrorBody">Mock location is not enabled. Tap to fix.</string>
-
-    <!-- Permission pre-flight dialog (FIX-008, FIX-009) -->
-    <string name="PermissionChecker_DialogTitle">Mock location not enabled</string>
-    <string name="PermissionChecker_DialogMessage">FakeTraveler is not selected as the mock-location app.\n\nTo fix:\n1. Open Developer options.\n2. Find \"Select mock location app\".\n3. Choose FakeTraveler.\n\nIf Developer options are hidden: open About phone and tap Build number 7 times.</string>
-    <string name="PermissionChecker_OpenSettings">Open Developer Settings</string>
-
-    <!-- OEM battery optimization helper (FIX-011) -->
-    <string name="OemHelper_Title">Background restrictions</string>
-    <string name="OemHelper_OpenSettings">Open Settings</string>
-    <string name="OemHelper_Xiaomi">MIUI / HyperOS aggressively kills background apps. Open Security → Permissions → Autostart and enable FakeTraveler, then exclude it from battery saver.</string>
-    <string name="OemHelper_Samsung">One UI may put FakeTraveler to sleep after 3 days unused. Open Battery → Background usage limits and add FakeTraveler to \"Never sleeping apps\".</string>
-    <string name="OemHelper_OnePlus">ColorOS gates background work behind \"App Auto Launch\". Open Privacy permissions → Startup manager and enable FakeTraveler.</string>
-    <string name="OemHelper_Huawei">EMUI/HarmonyOS uses a \"Protected apps\" list. Open Battery → App launch and switch FakeTraveler to Manage manually with all three options enabled.</string>
-    <string name="OemHelper_Vivo">FunTouch OS background restrictions vary. Open Battery → Background power usage and set FakeTraveler to \"Allow background activity\".</string>
-    <string name="OemHelper_Generic">For mocking to survive screen-off and Doze, exempt FakeTraveler from battery optimization in system Settings.</string>
-
-    <!-- Settings sheet additions (FIX-005 / FIX-011) -->
-    <string name="More_RestoreAfterBoot">Restore mocking after reboot</string>
-    <string name="More_OemHelperButton">Battery / background settings</string>
-
-    <!-- Settings sheet version footer (T10's AboutActivity will rehome the 7-tap debug gate) -->
-    <string name="More_VersionFooter">v%1$s (%2$d)</string>
-
-    <!-- Predictive-back dialog -->
-    <string name="MainActivity_StopAndExitTitle">Stop mocking?</string>
-    <string name="MainActivity_StopAndExitMsg">A mock is still running. Stop it and exit?</string>
-    <string name="Common_Yes">Yes</string>
-    <string name="Common_No">No</string>
-
-    <!-- T1.2 health monitor -->
-    <string name="Health_ChannelName">Mock health</string>
-    <string name="Health_ChannelDesc">Alerts when the mock-location loop stops unexpectedly</string>
-    <string name="Health_FailedTitle">Mock stopped</string>
-    <string name="Health_FailedMsg">Reason: %1$s. Tap to open Developer settings.</string>
-
-    <!-- T4.2 detection (button label) -->
-    <string name="MainActivity_DetectionTest">Detection test</string>
-
-    <!-- T4.3 debug console -->
-    <string name="Debug_Title">Debug console</string>
-    <string name="Debug_Export">Export</string>
-    <string name="Debug_ExportTitle">Export debug log</string>
-    <string name="Debug_Clear">Clear</string>
-    <string name="Debug_Stress">Stress test</string>
-
-    <!-- T4.2 detection test -->
-    <string name="Detection_Run">Run detection test</string>
-    <string name="Detection_Low">LOW risk — mock is well-hidden</string>
-    <string name="Detection_Medium">MEDIUM risk — some apps may detect</string>
-    <string name="Detection_High">HIGH risk — mock is easily detectable</string>
-    <string name="Detection_Low_Recommendation">Your mock is well-hidden. Enable all 3 providers for best results.</string>
-    <string name="Detection_Medium_Recommendation">Some apps may detect the mock. Use cooldown timer.</string>
-    <string name="Detection_High_Recommendation">Mock easily detectable. Enable all providers. Avoid teleporting.</string>
-
-    <!-- T2.4 cooldown -->
-    <string name="Cooldown_Title">Cooldown required</string>
-    <string name="Cooldown_Elapsed">You may now apply this location.</string>
-    <string name="Cooldown_Ack">I understand the detection risk</string>
-    <string name="Cooldown_Override">Override and apply now</string>
-
-    <!-- T1.3 OEM whitelist instructions -->
-    <string name="Oem_Xiaomi_Instructions">Open Settings → Battery → Battery saver → tap FakeTraveler → set to No restrictions. On MIUI 12+: Settings → Apps → FakeTraveler → Battery saver → No restrictions.</string>
-    <string name="Oem_Samsung_Instructions">Settings → Battery → Background usage limits → Never sleeping apps → add FakeTraveler.</string>
-    <string name="Oem_OnePlus_Instructions">Settings → Battery → Battery optimization → FakeTraveler → Don\'t optimize. Plus: Settings → Apps → FakeTraveler → Battery → Allow background activity.</string>
-    <string name="Oem_Vivo_Instructions">Settings → Battery → Background power consumption management → FakeTraveler → Allow.</string>
-    <string name="Oem_Oppo_Instructions">Settings → Battery → Allow apps to run in background → FakeTraveler → On.</string>
-    <string name="Oem_Realme_Instructions">Settings → Battery → App battery management → FakeTraveler → Allow background activity.</string>
-    <string name="Oem_Huawei_Instructions">Settings → Battery → App launch → FakeTraveler → Manage manually → enable all toggles.</string>
-    <string name="Oem_Generic_Instructions">Open Settings → Apps → FakeTraveler → Battery → Unrestricted.</string>
-    <string name="Oem_Card_Title">Battery whitelist</string>
-    <string name="Oem_Card_Fix_Button">Fix for my device</string>
-    <string name="Oem_Card_Status_OK">FakeTraveler is whitelisted on this device.</string>
-    <string name="Oem_Card_Status_Need">FakeTraveler is NOT whitelisted. Mocks may stop in the background.</string>
-
-    <!-- ===== UI v2.0 additions ===== -->
-
-    <!-- Status / state announcements -->
-    <string name="Status_Idle">Idle</string>
-    <string name="Status_Active">Mocking active</string>
-    <string name="Status_PinDropped">Pin dropped</string>
-    <string name="A11y_MockActive">Mock location active at %1$s</string>
-    <string name="A11y_MockStopped">Mock location stopped</string>
-
-    <!-- Primary action button (3 states) -->
-    <string name="Action_SelectLocation">Select location</string>
-    <string name="Action_ApplyMock">Apply mock location</string>
-    <string name="Action_StopMock">Stop mocking</string>
-
-    <!-- Floating coordinate card -->
-    <string name="Coord_SearchHint">Search city, landmark, or paste coordinates…</string>
-    <string name="Coord_ManualEntryToggle">Manual entry</string>
-    <string name="Coord_LatLabel">Latitude</string>
-    <string name="Coord_LngLabel">Longitude</string>
-    <string name="Coord_MetadataUnknown">Unknown location</string>
-
-    <!-- Top app bar -->
-    <string name="TopAppBar_Wordmark">FakeTraveler</string>
-    <string name="TopAppBar_About">About</string>
-    <string name="TopAppBar_Help">Help</string>
-
-    <!-- FAB -->
-    <string name="Fab_MyLocation">My location</string>
-
-    <!-- Quick-settings chips -->
-    <string name="QuickSettings_Frequency">Every %1$ds</string>
-    <string name="QuickSettings_Count_Infinite">∞ times</string>
-    <string name="QuickSettings_Count_Finite">%1$d times</string>
-    <string name="QuickSettings_Accuracy">±%1$sm accuracy</string>
-    <string name="QuickSettings_Accuracy_Default">±5m accuracy</string>
-
-    <!-- Settings bottom sheet -->
-    <string name="Settings_Title">Mock settings</string>
-    <string name="Settings_Section_Timing">Timing</string>
-    <string name="Settings_UpdateInterval_Label">Update interval</string>
-    <string name="Settings_UpdateInterval_Value">%1$ds</string>
-    <string name="Settings_RepeatCount_Label">Repeat count</string>
-<string name="Settings_Section_Movement">Movement</string>
-    <string name="Settings_Section_Map">Map provider</string>
-    <string name="Settings_Section_System">System</string>
-    <string name="Settings_Section_Diagnostics">Diagnostics</string>
-    <string name="Settings_OpenDetection">Test detection</string>
-    <string name="Settings_OpenDebug">Open debug console</string>
-    <string name="Settings_ResetDefaults">Reset to defaults</string>
-    <string name="Settings_HiddenCompatibility">Compatibility values</string>
-    <string name="Settings_MapProvider_Helper">Changing the map provider requires restarting the app.</string>
-    <string name="Settings_GlobalOnly_Helper">Settings apply to the single global mock location.</string>
-
-    <!-- Bookmarks (sheet + item + dialog) -->
-    <string name="Bookmark_SheetTitle">Saved locations</string>
-    <string name="Bookmark_AddCurrent">Add current</string>
-    <string name="Bookmark_Empty_Title">No bookmarks yet</string>
-    <string name="Bookmark_Empty_Body">Long-press the map to save a spot.</string>
-    <string name="Bookmark_Item_DateAdded">Added %1$s</string>
-    <string name="Bookmark_Item_DateAdded_Default">Saved location</string>
-    <string name="Bookmark_Item_CoordFormat">%1$s, %2$s</string>
-    <string name="Bookmark_Item_Overflow">More options</string>
-    <string name="Bookmark_Overflow_Edit">Edit</string>
-    <string name="Bookmark_Overflow_Share">Share</string>
-    <string name="Bookmark_Overflow_Delete">Delete</string>
-    <string name="Bookmark_Swipe_Delete">Delete</string>
-    <string name="Bookmark_Swipe_Undo">Undo</string>
-    <string name="Bookmark_Dialog_Title_Add">Save location</string>
-    <string name="Bookmark_Dialog_Title_Edit">Edit bookmark</string>
-    <string name="Bookmark_Rename_Title">Rename bookmark</string>
-    <string name="Bookmark_Dialog_Name_Hint">Name (e.g., Central Park, NYC)</string>
-    <string name="Bookmark_Dialog_Lat_Hint">Latitude</string>
-    <string name="Bookmark_Dialog_Lng_Hint">Longitude</string>
-    <string name="Bookmark_Dialog_Notes_Hint">Notes (optional)</string>
-    <string name="Bookmark_Dialog_Save">Save</string>
-    <string name="Bookmark_Dialog_Cancel">Cancel</string>
-
-    <!-- About activity -->
-    <string name="About_Title">About</string>
-    <string name="About_Version">v%1$s (%2$d)</string>
-    <string name="About_Version_Default">Version information</string>
-    <string name="About_HowToTitle">How to use</string>
-    <string name="About_HowTo_Step1">Open FakeTraveler.</string>
-    <string name="About_HowTo_Step2">Long-press the map to drop a pin.</string>
-    <string name="About_HowTo_Step3">Tap %1$s.</string>
-    <string name="About_HowTo_Step3_Default">Tap Apply mock location.</string>
-    <string name="About_PermissionsTitle">Permissions</string>
-    <string name="About_Perm_Location">Location</string>
-    <string name="About_Perm_MockLocation">Mock location</string>
-    <string name="About_Perm_Background">Background activity</string>
-    <string name="About_Perm_Row">%1$s: %2$s</string>
-    <string name="About_Perm_StatusGranted">Granted</string>
-    <string name="About_Perm_StatusMissing">Missing</string>
-    <string name="About_LicensesTitle">Open-source licenses</string>
-    <string name="About_LicensesView">View licenses</string>
-    <string name="About_ReportIssue">Report an issue</string>
-    <string name="About_SourceCode">Source code</string>
-    <string name="About_IssueUrl" translatable="false">https://github.com/GurucharanSavanth/FakeTraveler/issues</string>
-    <string name="About_SourceUrl" translatable="false">https://github.com/GurucharanSavanth/FakeTraveler</string>
-    <string name="About_LicenseBody">FakeTraveler is open source. Map rendering uses Leaflet and Leaflet-providers under BSD-compatible licenses.</string>
-
-    <!-- Permission rationale activity -->
-    <string name="Permission_Title">Enable mock locations</string>
-    <string name="Permission_Body">FakeTraveler needs to be set as your mock location app in Developer Options to simulate GPS coordinates globally.</string>
-    <string name="Permission_Step1_Title">Open Settings</string>
-    <string name="Permission_Step1_Body">Settings → System → Developer options.</string>
-    <string name="Permission_Step2_Title">Find the mock app picker</string>
-    <string name="Permission_Step2_Body">Tap \"Select mock location app\".</string>
-    <string name="Permission_Step3_Title">Choose FakeTraveler</string>
-    <string name="Permission_Step3_Body">Pick FakeTraveler from the list.</string>
-    <string name="Permission_CTA_OpenDevSettings">Open Developer options</string>
-    <string name="Permission_CTA_AlreadyDone">I\'ve already done this</string>
-
-    <!-- Content descriptions (a11y, icon-only buttons) -->
-    <string name="Cd_AppLogo">FakeTraveler logo</string>
-    <string name="Cd_Bookmarks">Saved locations</string>
-    <string name="Cd_Settings">Settings</string>
-    <string name="Cd_Overflow">More options</string>
-    <string name="Cd_Close">Close</string>
-    <string name="Cd_DragHandle">Drag handle</string>
-    <string name="Cd_Search">Search</string>
-    <string name="Cd_ClearSearch">Clear</string>
-    <string name="Cd_ManualEntryExpand">Toggle manual coordinate entry</string>
-    <string name="Cd_MyLocation">Center on my location</string>
-    <string name="Cd_PinActive">Active map pin</string>
-    <string name="Cd_PinInactive">Inactive map pin</string>
-    <string name="Cd_BookmarkOverflow">Bookmark options</string>
-    <string name="Cd_SaveCurrent">Save current location</string>
-    <string name="Cd_StatusChip">Mock status</string>
-    <string name="Cd_About">About FakeTraveler</string>
-    <string name="Cd_PermissionIllustration">Mock location permission illustration</string>
-
-    <!-- Bookmark add/edit error states -->
-    <string name="Bookmark_Error_NameRequired">Name is required</string>
-    <string name="Bookmark_Error_LatRange">Latitude must be between -90 and 90</string>
-    <string name="Bookmark_Error_LngRange">Longitude must be between -180 and 180</string>
-
-    <!-- Module 1: Session History -->
-    <string name="SessionHistory_SheetTitle">Session history</string>
-    <string name="SessionHistory_ClearAll">Clear all</string>
-    <string name="SessionHistory_Empty_Title">No sessions yet</string>
-    <string name="SessionHistory_Empty_Body">Recorded mock sessions appear here.</string>
-    <string name="SessionHistory_Item_Summary">%1$s · %2$d points</string>
-    <string name="SessionHistory_Delete_Title">Delete session?</string>
-    <string name="SessionHistory_Delete_Message">Removes the session and its recorded points.</string>
-    <string name="SessionHistory_ClearAll_Title">Clear all sessions?</string>
-    <string name="SessionHistory_ClearAll_Message">Deletes every recorded session and its points.</string>
-    <string name="Cd_SessionHistory">Session history</string>
-    <string name="Cd_SessionReplay">Replay session</string>
-
-    <!-- Module 2: Route Lab -->
-    <string name="RouteLab_Title">Route Lab</string>
-    <string name="RouteLab_Empty_Title">No routes yet</string>
-    <string name="RouteLab_Empty_Body">Create a route to simulate movement.</string>
-    <string name="RouteLab_NewRoute">New route</string>
-    <string name="RouteLab_Play">Play route</string>
-    <string name="RouteLab_Delete_Title">Delete route?</string>
-    <string name="RouteLab_Delete_Message">Removes this route and its waypoints.</string>
-    <string name="RouteLab_Item_Summary">%1$d pts · %2$.0f m · %3$s</string>
-    <string name="RouteEditor_Title">Edit route</string>
-    <string name="RouteEditor_NameHint">Route name</string>
-    <string name="RouteEditor_AddWaypoint">Add waypoint</string>
-    <string name="RouteEditor_Save">Save route</string>
-    <string name="RouteEditor_Empty">No waypoints yet. Add at least two.</string>
-    <string name="RouteEditor_Waypoint_Detail">%1$.0f km/h · dwell %2$d ms</string>
-    <string name="RouteEditor_Error_Name">Name required</string>
-    <string name="RouteEditor_Error_MinPoints">Add at least 2 waypoints</string>
-    <string name="RouteEditor_Error_LatLng">Latitude -90..90, longitude -180..180</string>
-    <string name="RouteEditor_Dialog_Title">Add waypoint</string>
-    <string name="RouteEditor_Hint_Lat">Latitude</string>
-    <string name="RouteEditor_Hint_Lng">Longitude</string>
-    <string name="RouteEditor_Hint_Speed">Speed (km/h)</string>
-    <string name="RouteEditor_Hint_Dwell">Dwell (ms)</string>
-    <string name="Cd_RouteLab">Route Lab</string>
-    <string name="Cd_WaypointDrag">Drag to reorder</string>
-    <string name="Cd_WaypointDelete">Delete waypoint</string>
-
-    <!-- Module 3: GeoFence Lab -->
-    <string name="GeoFence_SheetTitle">GeoFence Lab</string>
-    <string name="GeoFence_Add">Add fence</string>
-    <string name="GeoFence_Events">Event log</string>
-    <string name="GeoFence_Active">Fence active</string>
-    <string name="GeoFence_Empty_Title">No geofences</string>
-    <string name="GeoFence_Empty_Body">Add a fence to monitor entry and exit.</string>
-    <string name="GeoFence_Delete_Title">Delete fence?</string>
-    <string name="GeoFence_Delete_Message">Removes this fence. Logged events are kept.</string>
-    <string name="GeoFence_Add_Title">Add fence</string>
-    <string name="GeoFence_Edit_Title">Edit fence</string>
-    <string name="GeoFence_Hint_Name">Name</string>
-    <string name="GeoFence_Hint_Lat">Center latitude</string>
-    <string name="GeoFence_Hint_Lng">Center longitude</string>
-    <string name="GeoFence_Hint_Radius">Radius (m)</string>
-    <string name="GeoFence_Error_Invalid">Check name and coordinates</string>
-    <string name="GeoFence_Type_Polygon">Polygon fence</string>
-    <string name="GeoFence_Events_Title">GeoFence events</string>
-    <string name="GeoFence_Event_Empty_Title">No events yet</string>
-    <string name="GeoFence_Event_Empty_Body">Transitions appear here while a mock runs.</string>
-    <string name="GeoFence_Event_Export">Export CSV</string>
-    <string name="GeoFence_Event_Entry">Entry</string>
-    <string name="GeoFence_Event_Exit">Exit</string>
-    <string name="GeoFence_Event_Dwell">Dwell</string>
-    <string name="Cd_GeoFence">GeoFence</string>
-    <string name="Cd_GeoFenceDelete">Delete fence</string>
-
-    <!-- Module 5: Permission Drift Monitor -->
-    <string name="PermissionDrift_Title">Permission Drift</string>
-    <string name="PermissionDrift_Empty_Title">No scan yet</string>
-    <string name="PermissionDrift_Empty_Body">Tap scan to audit app permissions.</string>
-    <string name="PermissionDrift_Scan">Scan now</string>
-    <string name="PermissionDrift_Filter">Only alerts</string>
-    <string name="PermissionDrift_StatusGranted">Granted</string>
-    <string name="PermissionDrift_StatusDenied">Denied</string>
-    <string name="PermissionDrift_Ack">Acknowledge all</string>
-    <string name="PermissionDrift_Acknowledged">Alerts acknowledged</string>
-    <string name="PermissionDrift_Channel">Permission drift alerts</string>
-    <string name="PermissionDrift_Notif_Title">Permission drift detected</string>
-    <string name="Cd_PermissionDrift">Permission drift</string>
-
-    <!-- Module 6: EXIF Cleaner -->
-    <string name="ExifCleaner_Title">EXIF Cleaner</string>
-    <string name="ExifCleaner_Stats">%d photos cleaned</string>
-    <string name="ExifCleaner_Clean">Scan &amp; clean now</string>
-    <string name="ExifCleaner_Auto">Auto-clean new photos</string>
-    <string name="ExifCleaner_Empty_Title">Nothing cleaned yet</string>
-    <string name="ExifCleaner_Empty_Body">Strip GPS tags from your photos to remove location traces.</string>
-    <string name="ExifCleaner_Started">Cleaning started in background</string>
-    <string name="ExifCleaner_SelectPhotos">Select photos to clean</string>
-    <string name="ExifCleaner_PermNeeded">Photo access is needed to scan and clean</string>
-    <string name="ExifCleaner_Result">Cleaned %1$d of %2$d selected photo(s)</string>
-    <string name="ExifCleaner_Item_Coords">Was: %1$.5f, %2$.5f</string>
-    <string name="Cd_ExifCleaner">EXIF Cleaner</string>
-    <plurals name="PermissionDrift_Notif_Body">
-        <item quantity="one">%d new critical permission change</item>
-        <item quantity="other">%d new critical permission changes</item>
+    <!-- Mock sheet -->
+    <string name="mode_fixed">FIXED</string>
+    <string name="mode_route">ROUTE</string>
+    <string name="mode_gpx">GPX</string>
+    <string name="latitude">Latitude</string>
+    <string name="longitude">Longitude</string>
+    <string name="save_bookmark">Save as bookmark</string>
+    <string name="bookmark_name">Name</string>
+    <string name="route_hint">Tap the map to add at least two points.</string>
+    <plurals name="route_points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
     </plurals>
+    <string name="route_undo">Remove last point</string>
+    <string name="route_clear">Clear route</string>
+    <string name="tapped_route_name">Route %1$s</string>
+    <string name="no_route_selected">No route selected</string>
+    <string name="choose_route">Choose</string>
+    <string name="speed_kmh">Speed (km/h)</string>
+    <string name="start">Start mocking</string>
+    <string name="stop">Stop</string>
+    <string name="apply">Apply here</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="fix">Fix</string>
+    <string name="error_mock_app">Not selected as the mock location app</string>
+    <string name="error_provider">Android rejected the mock location. If your position now looks stuck, select FakeTraveler as the mock app again, or reboot.</string>
+    <string name="error_route">That route no longer exists</string>
+    <string name="error_link">No coordinates found in that link</string>
 
-    <!-- Module 7: Privacy Wipe -->
-    <string name="PrivacyWipe_Title">Privacy Wipe</string>
-    <string name="PrivacyWipe_SelectCategories">Select what to wipe</string>
-    <string name="PrivacyWipe_Cat_Sessions">Session history</string>
-    <string name="PrivacyWipe_Cat_GeoFence">GeoFence events</string>
-    <string name="PrivacyWipe_Cat_Permissions">Permission snapshots</string>
-    <string name="PrivacyWipe_Cat_Exif">EXIF clean log</string>
-    <string name="PrivacyWipe_Cat_AppData">App cache &amp; preferences</string>
-    <string name="PrivacyWipe_Now">Wipe now</string>
-    <string name="PrivacyWipe_Emergency">Emergency wipe</string>
-    <string name="PrivacyWipe_Schedule">Scheduled automatic wipe</string>
-    <string name="PrivacyWipe_History">History</string>
-    <string name="PrivacyWipe_Confirm_Title">Wipe selected data?</string>
-    <string name="PrivacyWipe_Confirm_Message">This permanently deletes the selected categories. It cannot be undone.</string>
-    <string name="PrivacyWipe_Countdown">Wipe (%d)</string>
-    <string name="PrivacyWipe_NothingSelected">Select at least one category</string>
-    <string name="PrivacyWipe_Done">Wipe complete</string>
-    <string name="PrivacyWipe_Type_Full">Full wipe</string>
-    <string name="PrivacyWipe_Type_Partial">Partial wipe</string>
-    <string name="PrivacyWipe_Status_Ok">Done</string>
-    <string name="PrivacyWipe_Status_Fail">Failed</string>
-    <string name="Cd_PrivacyWipe">Privacy wipe</string>
+    <!-- Bookmarks and routes -->
+    <string name="bookmarks_empty">No bookmarks yet. Pick a point on the map, then tap the bookmark icon next to its coordinates.</string>
+    <string name="routes_empty">No routes yet. Import a GPX file, or tap one out on the map in ROUTE mode.</string>
+    <string name="import_gpx">Import GPX</string>
+    <string name="show_on_map">Show on map</string>
+    <string name="loop">Loop</string>
+    <string name="return_trip">Return trip</string>
+    <string name="imported_route">Imported route</string>
+    <string name="gpx_unreadable">Could not open that file</string>
+    <string name="gpx_malformed">Not a valid GPX file</string>
+    <string name="gpx_bad_coordinate">Invalid coordinate</string>
+    <string name="gpx_too_few">A route needs at least two points</string>
+    <string name="gpx_too_many">Too many points (the limit is %1$d)</string>
+    <string name="gpx_line">%1$s (line %2$d)</string>
 
-    <!-- Module 8: Evidence Export -->
-    <string name="Evidence_Title">Evidence Export</string>
-    <string name="Evidence_SelectModules">Include data</string>
-    <string name="Evidence_Cat_Sessions">Sessions</string>
-    <string name="Evidence_Cat_Routes">Routes</string>
-    <string name="Evidence_Cat_GeoFences">GeoFence events</string>
-    <string name="Evidence_Cat_Permissions">Permissions</string>
-    <string name="Evidence_Cat_Exif">EXIF log</string>
-    <string name="Evidence_Cat_Wipes">Wipe history</string>
-    <string name="Evidence_Format">Format</string>
-    <string name="Evidence_Fmt_Json">JSON</string>
-    <string name="Evidence_Fmt_Csv">CSV</string>
-    <string name="Evidence_Fmt_Pdf">PDF</string>
-    <string name="Evidence_Generate">Generate report</string>
-    <string name="Evidence_History">Reports</string>
-    <string name="Evidence_Empty_Title">No reports yet</string>
-    <string name="Evidence_Empty_Body">Generated reports appear here.</string>
-    <string name="Evidence_Generated">Report generated</string>
-    <string name="Evidence_Failed">Export failed</string>
-    <string name="Evidence_Share">Share report</string>
-    <string name="Evidence_ShareFailed">Could not share file</string>
-    <string name="Evidence_Delete">Delete report</string>
-    <string name="Cd_EvidenceExport">Evidence export</string>
+    <!-- Settings -->
+    <string name="tick_interval">Update interval (ms)</string>
+    <string name="jitter">Jitter σ (m), 0 = exact</string>
+    <string name="accuracy">Reported accuracy (m)</string>
+    <string name="altitude">Altitude (m)</string>
+    <string name="resume_on_boot">Resume mocking after reboot</string>
+    <string name="setup_status">Setup check</string>
+    <string name="about">About</string>
 
-    <!-- P6–P8: Settings feature-module toggles -->
-    <string name="Settings_Section_Modules">Feature modules</string>
-    <string name="Settings_Section_Simulation">Simulation</string>
-    <string name="Settings_Feat_SessionHistory">Record session history</string>
-    <string name="Settings_Feat_RouteLab">Route Lab</string>
-    <string name="Settings_Feat_GeoFence">GeoFence monitoring</string>
-    <string name="Settings_Feat_PermDrift">Permission drift monitor</string>
-    <string name="Settings_Feat_Exif">EXIF cleaner</string>
-    <string name="Settings_Feat_PrivacyWipe">Privacy wipe</string>
-    <string name="Settings_Feat_Evidence">Evidence export</string>
-    <string name="Settings_Sim_Altitude">Simulate altitude</string>
-    <string name="Settings_Sim_Accuracy">Simulate accuracy drift</string>
-    <string name="Settings_SessionLabel_Hint">Session label (optional)</string>
+    <!-- Setup -->
+    <string name="setup">Setup</string>
+    <string name="setup_intro">Android only lets one app at a time mock the location, and you choose it in Developer options.</string>
+    <string name="setup_done">Done</string>
+    <string name="setup_todo">To do</string>
+    <string name="setup_optional">Optional</string>
+    <string name="setup_dev_title">Turn on Developer options</string>
+    <string name="setup_dev_text">In About phone, tap Build number seven times.</string>
+    <string name="setup_dev_action">Open About phone</string>
+    <string name="setup_mock_title">Select FakeTraveler as the mock location app</string>
+    <string name="setup_mock_text">In Developer options, find “Select mock location app” and choose FakeTraveler.</string>
+    <string name="setup_mock_action">Open Developer options</string>
+    <string name="setup_location_title">Turn on Location</string>
+    <string name="setup_location_text">With Location off, other apps receive no position at all, mocked or real.</string>
+    <string name="setup_location_action">Open Location settings</string>
+    <string name="setup_notify_title">Allow notifications</string>
+    <string name="setup_notify_text">Shows the mocked position and a Stop button while you use other apps.</string>
+    <string name="setup_notify_action">Allow</string>
+    <string name="setup_finish">Back to the map</string>
 
-    <!-- Panic Quick Settings tile -->
-    <string name="Panic_TileLabel">Stop FakeTraveler</string>
-
-    <!-- Radio / location-mode consistency guard (read-only, guidance only) -->
-    <string name="RadioGuard_ChannelName">Location consistency</string>
-    <string name="RadioGuard_ChannelDesc">Warns when Wi-Fi scanning or High-accuracy mode may override the mocked location.</string>
-    <string name="RadioGuard_Title">Mocked location may be overridden</string>
-    <string name="RadioGuard_Body_Wifi">Wi-Fi scanning is on — it can override your mocked position.</string>
-    <string name="RadioGuard_Body_LocMode">Location mode is not “Device only” — Wi-Fi/network positioning can override the mock.</string>
-    <string name="RadioGuard_Action">Open location settings</string>
-
-    <!-- Strict mode toggle -->
-    <string name="Settings_StrictRadioMode">Strict mode: stop mocking on inconsistent radio state</string>
-
-    <!-- Privacy Guard -->
-    <string name="PrivacyGuard_Open">Privacy guard</string>
-    <string name="PrivacyGuard_Run">Re-scan</string>
-    <string name="PrivacyGuard_Fix">Fix</string>
-    <string name="PrivacyGuard_Low">Low exposure</string>
-    <string name="PrivacyGuard_Medium">Medium exposure</string>
-    <string name="PrivacyGuard_High">High exposure</string>
-    <string name="PrivacyGuard_LowReco">Your device isn\'t exposing extra surveillance surface right now.</string>
-    <string name="PrivacyGuard_MediumReco">An app can draw over your screen. Review the apps below.</string>
-    <string name="PrivacyGuard_HighReco">An app can read your screen and tap for you. Review it below.</string>
-    <string name="PrivacyGuard_NotifTitle">Privacy risk while mocking</string>
-    <string name="PrivacyGuard_NotifBody">An accessibility service can read your screen. Tap to review.</string>
-    <string name="PrivacyGuard_ChannelName">Privacy guard</string>
-    <string name="PrivacyGuard_ChannelDesc">Advisory alerts about device privacy exposure</string>
-    <string name="Settings_FeatPrivacyGuard">Privacy guard (exposure advisor)</string>
+    <!-- About -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_what">Mocks the location of the whole device: a fixed point, a route you tap out, or a GPX track.</string>
+    <string name="about_privacy">FakeTraveler never reads your real location and does not hold the location permission. The network is used only to download map tiles.</string>
+    <string name="about_license">Free software under the GNU GPL v3.</string>
+    <string name="about_map">Map data © OpenStreetMap contributors. Tiles by OpenFreeMap, rendered with MapLibre.</string>
+    <string name="about_source">Source code</string>
+    <string name="about_osm">OpenStreetMap copyright</string>
 </resources>

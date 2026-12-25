@@ -1,0 +1,10 @@
+Version 3 is a complete rewrite.
+
+BEFORE YOU UPDATE: version 2 bookmarks, routes and settings are not carried over. Needs Android 8.0+.
+
+* New dark interface with a vector map
+* Tap out a route on the map, or import a GPX track; pause, loop and return trip
+* Move elsewhere without your real location showing in between
+* No location permission needed any more
+* Paste coordinates or map links straight into the app
+* Removed: address search, extra tools and, for now, translations

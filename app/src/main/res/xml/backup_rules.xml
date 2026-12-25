@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FIX-016: legacy auto-backup exclusion (API 23-30). -->
+<!-- Android 8 to 11. Naming what to include leaves out the active mock and the map tile cache. -->
 <full-backup-content>
-    <exclude domain="sharedpref" path="cl.coders.faketraveler.sharedprefs.xml" />
+    <include domain="database" path="." />
+    <include domain="file" path="datastore/settings.preferences_pb" />
 </full-backup-content>

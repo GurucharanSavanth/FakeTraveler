@@ -1,0 +1,33 @@
+build:
+  maxIssues: 0
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 40
+  LargeClass:
+    active: true
+    threshold: 300
+  LongParameterList:
+    active: true
+    functionThreshold: 7
+    constructorThreshold: 8
+
+  # LargeClass and LongMethod already bound size; counting small functions only punishes splitting them.
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    active: false
+  ReturnCount:
+    active: true
+    max: 4
+
+formatting:
+  active: true
+  android: true

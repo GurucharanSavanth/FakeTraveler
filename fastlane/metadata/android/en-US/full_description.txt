@@ -1,3 +1,7 @@
-Sometimes you need to fake the location of your device (for privacy or to test an app). <i>Fake Traveler</i> provides you a map to select the location where you want your phone to be. Long press in the map and tap Apply button. Tapping the gear (⚙) button (formerly the "..." button) will show two settings to mock the location over a period of time. No root needed as it uses a developers option to mock the location in your device.
+Sometimes you need to fake the location of your device, for privacy or to test an app. <i>Fake Traveler</i> gives you a map on which to choose where your phone should be.
 
-<b>Requirements:</b> In order to work, you need to allow Fake Traveler to mock locations. You have to <a href="https://developer.android.com/studio/debug/dev-options?hl=en-419">enable Developer options</a> and select this app in <b>Settings/System/Developer options/Select mock location app</b> option.
+Long-press the map, type coordinates or paste a map link, then tap Start. You can also tap out a route or import a GPX track and have your phone travel along it at the speed you choose. No root needed: it uses Android's own developer option for mock locations.
+
+Fake Traveler never reads your real location and does not ask for the location permission.
+
+<b>Requirements:</b> You have to <a href="https://developer.android.com/studio/debug/dev-options">enable Developer options</a> and select this app in <b>Settings/System/Developer options/Select mock location app</b>. The app guides you through it.

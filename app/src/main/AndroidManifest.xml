@@ -1,164 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:installLocation="internalOnly">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission
-        android:name="android.permission.ACCESS_MOCK_LOCATION"
-        tools:ignore="MockLocation,ProtectedPermissions" />
-    <!-- Required by Android 14+ when foregroundServiceType="location" — we mock, not read,
-         but the platform policy gates this permission on every foreground location service. -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-
-    <!-- P6–P8 Module 5: enumerate installed packages for the permission-drift audit.
-         Play Store requires a sensitive-permission declaration; F-Droid is unaffected. -->
-    <uses-permission
-        android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" />
-    <!-- P6–P8 Module 6: read photos to strip GPS EXIF tags. -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
-
-    <!-- FIX-002 -->
+    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- FIX-011: F-Droid friendly; Play submission may strip -->
-    <uses-permission
-        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-        tools:ignore="BatteryLife" />
-
-    <!-- FIX-021 (drill-sergeant V19): signature-protected broadcast for in-app STOP control.
-         Pre-33 registerReceiver gates on this permission; only our own PendingIntent (same signature)
-         can dispatch ACTION_STOP_MOCK. On API 33+ Context.RECEIVER_NOT_EXPORTED is used instead. -->
-    <permission
-        android:name="cl.coders.faketraveler.permission.STOP_MOCK"
-        android:protectionLevel="signature" />
-    <uses-permission android:name="cl.coders.faketraveler.permission.STOP_MOCK" />
+    <!-- The map library asks for these; this app never reads the real location. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
 
     <application
-        android:name=".FakeTravelerApplication"
-        android:allowBackup="true"
+        android:name=".FakeTravelerApp"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
         android:enableOnBackInvokedCallback="true"
-        tools:targetApi="tiramisu"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/Theme.FakeTraveler"
+        tools:targetApi="tiramisu">
 
-        <!-- T1.1 / V31: disable the default WorkManager initializer because
-             FakeTravelerApplication implements Configuration.Provider. -->
-        <provider
-            android:name="androidx.startup.InitializationProvider"
-            android:authorities="${applicationId}.androidx-startup"
-            android:exported="false"
-            tools:node="merge">
-            <meta-data
-                android:name="androidx.work.WorkManagerInitializer"
-                android:value="androidx.startup"
-                tools:node="remove" /></provider>
         <activity
-            android:name="cl.coders.faketraveler.MainActivity"
+            android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
-                <data android:scheme="geo" />
-
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
                 <data android:scheme="geo" />
-                <data android:mimeType="*/*" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
-
         </activity>
 
-        <activity
-            android:name=".AboutActivity"
-            android:exported="false" />
-
-        <!-- P6–P8 module activities -->
-        <activity
-            android:name=".RouteLabActivity"
-            android:exported="false"
-            android:resizeableActivity="true" />
-        <activity
-            android:name=".PermissionDriftActivity"
-            android:exported="false"
-            android:resizeableActivity="true" />
-        <activity
-            android:name=".EvidenceExportActivity"
-            android:exported="false"
-            android:resizeableActivity="true" />
-
-        <!-- FIX-001 / FIX-002 -->
         <service
-            android:name=".MockedLocationService"
-            android:enabled="true"
+            android:name=".engine.MockEngineService"
             android:exported="false"
-            android:foregroundServiceType="location" />
-
-        <!-- Panic Quick Settings tile (API 24+): one-tap stop + clear. The system holds
-             BIND_QUICK_SETTINGS_TILE; older platforms ignore this declaration. -->
-        <service
-            android:name=".PanicTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_location_off"
-            android:label="@string/Panic_TileLabel"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Publishes user-chosen mock locations to the system test providers until the user stops it" />
         </service>
 
-        <!-- FIX-005 -->
         <receiver
-            android:name=".BootCompletedReceiver"
-            android:enabled="true"
-            android:exported="true"
-            android:directBootAware="false"
-            tools:ignore="UnusedAttribute">
+            android:name=".engine.BootReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
-                <category android:name="android.intent.category.DEFAULT" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
-
-        <!-- P6–P8 Module 8: share exported evidence files from app-private storage. -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
-
     </application>
-
 </manifest>

@@ -10,87 +10,66 @@ Sometimes you need to fake the location of your device (for privacy or to test a
 
 ## How does it work?
 
-Long press in the map where you want to be located or type the latitude and longitude, and tap the Apply button. Tapping the gear (⚙) button will show settings to mock the location over a period of time, restore mocking after reboot, import a GPX route, and adjust battery/background settings on aggressive OEMs.
+Pick how to move, then tap **Start mocking**:
 
-While mocking, FakeTraveler shows a persistent notification with a STOP action. The service survives swiping the app from Recents so target apps (Google Maps, OsmAnd, etc.) keep seeing the mocked location.
+- **FIXED**: long-press the map, type a latitude and longitude, or paste coordinates, a `geo:` link or a Google Maps link.
+- **ROUTE**: tap two or more points on the map and choose a speed.
+- **GPX**: import a track and play it, with speed, loop and return-trip options.
+
+While mocking you can move to another place without your real position showing in between, pause a route, and leave the app: a notification shows the current position and a Stop button. Mocking survives swiping the app away and, if you turn it on in Settings, a reboot. Places can be saved as bookmarks.
 
 <div style="display:flex;">
-<img alt="Main screen of the app" src="screenshots/map.png" width="30%">
-<img alt="Main screen of the app in dark mode" src="screenshots/dark_mode.png" width="30%">
-<img alt="Settings section of the app" src="screenshots/settings.png" width="30%">
+<img alt="Main screen while mocking a fixed point" src="screenshots/map.png" width="30%">
+<img alt="A route being played" src="screenshots/route.png" width="30%">
+<img alt="Settings screen" src="screenshots/settings.png" width="30%">
 </div>
-
-### Notes
-
-If your reported location appears to bounce from one location to another or is otherwise unstable, you
-may want to go to system **Settings**, and in **Location services**, disable **Wi-Fi scanning** and
-**Bluetooth scanning** as these alternate location providers may compete with the GPS location data
-you are mocking.
 
 ## Requirements
 
-In order to work, you need to allow Fake Traveler to mock locations. You have to [enable Developer options](https://developer.android.com/studio/debug/dev-options?hl=en-419) and select this app in "Settings/System/Developer options/Select mock location app" option.
+Android 8.0 or newer. You need to [enable Developer options](https://developer.android.com/studio/debug/dev-options) and choose FakeTraveler under **Select mock location app**. The app's Setup screen walks you through it.
 
 <div style="display:flex;">
 <img alt="How to set up mock locations step 1" src="screenshots/mock_location_1.png" width="30%">
 <img alt="How to set up mock locations step 2" src="screenshots/mock_location_2.png" width="30%">
 </div>
 
-### Android version support
+## Privacy
 
-| Android | API | Status |
-|---|---|---|
-| 5.0 Lollipop – 7.1 Nougat | 21 – 25 | Supported. Legacy notification + 10-arg `addTestProvider` path. |
-| 8.0 Oreo – 9 Pie | 26 – 28 | Supported. Notification channel. |
-| 10 Q – 11 R | 29 – 30 | Supported. `foregroundServiceType="location"`. |
-| 12 S – 12L | 31 – 32 | Supported. `ProviderProperties` API; `FUSED_PROVIDER` mocked. |
-| 13 Tiramisu | 33 | Supported. Runtime POST_NOTIFICATIONS check. |
-| 14 UpsideDownCake – 16 Baklava | 34 – 36 | Supported. `FOREGROUND_SERVICE_LOCATION` permission. |
-
-### Permissions
-
-FakeTraveler 2.4.0 declares the following permissions:
+FakeTraveler never reads your real location and **does not hold the location permission**. It has no accounts, ads or analytics. The network is used only to download map tiles, from [OpenFreeMap](https://openfreemap.org).
 
 | Permission | Purpose |
 |---|---|
-| `INTERNET` | Fetch map tiles and run Nominatim address search. |
-| `ACCESS_MOCK_LOCATION` | Required by Android to register test providers. Granted via Developer options. |
-| `ACCESS_COARSE_LOCATION` | Required by Android 14+ when the service declares `foregroundServiceType="location"`. The app does not read your real location. |
-| `FOREGROUND_SERVICE` | Required to run the mocking service in the foreground (Android 9+). |
-| `FOREGROUND_SERVICE_LOCATION` | Required to declare the service as location-typed (Android 14+). |
-| `POST_NOTIFICATIONS` | Show the persistent STOP-capable notification (Android 13+ runtime). |
-| `RECEIVE_BOOT_COMPLETED` | Optional "Restore mocking after reboot" feature. |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Optional. Lets the app deep-link you to system battery-optimization settings on aggressive OEMs. |
-
-## OEM-specific setup
-
-Some manufacturers aggressively kill background apps even when they hold a foreground notification. If FakeTraveler stops mocking after a while, open **Settings → Battery / background settings** inside the app and follow the dialog. Coverage:
-
-| OEM | What to do |
-|---|---|
-| Xiaomi / Redmi / POCO (MIUI/HyperOS) | Enable **Autostart** for FakeTraveler; disable battery saver for it. |
-| Samsung (One UI) | Add FakeTraveler to **Never sleeping apps** under Battery → Background usage limits. |
-| OnePlus / OPPO / Realme (ColorOS) | Enable **App Auto Launch** for FakeTraveler under Privacy permissions → Startup manager. |
-| Huawei / Honor (EMUI / HarmonyOS) | Set FakeTraveler to **Manage manually** with all three switches on (Battery → App launch). |
-| Vivo (FunTouch / Origin OS) | Set FakeTraveler to **Allow background activity** under Battery → Background power usage. |
-| Stock Android (Pixel, /e/, GrapheneOS) | No special action needed. |
+| `ACCESS_MOCK_LOCATION` | Lets Android list the app under "Select mock location app". |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Download map tiles, and retry when the connection returns. |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Keep mocking while you use other apps. |
+| `POST_NOTIFICATIONS` | Show the position and the Stop button. Optional. |
+| `RECEIVE_BOOT_COMPLETED` | Resume after a reboot, if you turn that on. |
 
 ## FAQ
 
 **Why does my mocked location jump?**
-FakeTraveler now mocks the GPS, Network, *and* Fused providers (Android 12+). If you still see jumps, check **Settings → Location → Wi-Fi scanning** and **Bluetooth scanning**. Some OEMs aggressively re-snap to real position when those are on.
+Android can mix in positions from Wi-Fi and Bluetooth. Turn off **Wi-Fi scanning** and **Bluetooth scanning** in the system's Location settings.
 
-**Why does the app stop mocking after a few minutes?**
-Mostly: aggressive OEM battery savers. Open the in-app **Battery / background settings** button and follow the dialog for your manufacturer. Stock Android (Pixel) does not need this.
+**Why does mocking stop after a few minutes?**
+Some manufacturers kill background apps even when they show a notification. Exempt FakeTraveler from battery optimization in the system settings; [dontkillmyapp.com](https://dontkillmyapp.com) has steps per brand.
 
-**Why does FakeTraveler need the location permission?**
-Android 14+ requires any foreground service tagged `foregroundServiceType="location"` to also hold `ACCESS_COARSE_LOCATION`. The app does *not* read your real GPS — it only registers mock providers.
+**My phone is stuck on the fake location.**
+Open FakeTraveler: it picks the mock up again, and you can stop it. If you have already chosen another mock location app, choose FakeTraveler again first, or reboot.
 
-**Can FakeTraveler spoof location for *only* one specific app?**
-No. The mock-location framework feeds the spoofed coordinates to all apps system-wide. Per-app spoofing requires Xposed/LSPosed or root.
+**Can it fake the location for one app only?**
+No. Android's mock locations apply to the whole device.
 
-**Can I replay a GPX track?**
-Yes — open ⚙ → "Import GPX route", pick a file, then tap "Play imported route". The track is iterated once per "Mock frequency" tick and loops at the end.
+**What happens when a route ends?**
+Mocking stops and your real location returns. Turn on Loop to keep going.
+
+## Building
+
+JDK 21 and the Android SDK are required.
+
+```bash
+./gradlew :app:assembleDebug                                   # debug APK
+./gradlew detekt :app:lintDebug :app:testDebugUnitTest         # checks
+```
 
 ## Changelogs
 
